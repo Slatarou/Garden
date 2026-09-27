@@ -17,18 +17,41 @@
     font-size: clamp(0.8rem, 3vw, 1.3rem);
   }
 
-  /* Sidebar fissa a sinistra: SOLO su schermi grandi (PC) */
+  /* Sidebar sempre laterale, sempre fissa, su ogni dispositivo */
   .Info {
+    position: fixed;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 40px;              /* chiusa: solo una striscia sottile */
     background-color: #f0f0f0;
-    color: black;
-    border: 2px solid black;
-    padding: 15px;
+    border-right: 2px solid black;
     box-sizing: border-box;
-    margin: 20px auto;   /* su telefono: box normale, centrato, con margine sopra/sotto */
-    max-width: 400px;    /* larghezza ragionevole su telefono */
+    overflow: hidden;         /* nasconde il testo finché è chiusa */
+    padding: 10px 8px;
+    cursor: pointer;
+    transition: width 0.3s ease; /* animazione fluida quando si apre/chiude */
+    z-index: 100;
+  }
+
+  /* Quando ha la classe "aperta" (aggiunta via click), si allarga */
+  .Info.aperta {
+    width: 220px;
+    overflow-y: auto;
+  }
+
+  .Info h2 {
+    font-size: 0.85rem;
+    white-space: nowrap;
+    margin: 0 0 8px 0;
   }
   .Info p {
+    font-size: 0.75rem;
     overflow-wrap: break-word;
+    display: none; /* testo nascosto finché la sidebar è chiusa */
+  }
+  .Info.aperta p {
+    display: block; /* testo visibile solo quando aperta */
   }
 
   .contenitore {
@@ -37,6 +60,8 @@
     justify-content: center;
     gap: 20px;
     margin-top: 20px;
+    margin-left: 50px; /* spazio per la striscia chiusa (40px + margine) */
+    transition: margin-left 0.3s ease;
   }
 
   .sezione {
@@ -49,30 +74,17 @@
     box-sizing: border-box;
   }
 
-  /* SOLO da schermi larghi in su (PC/tablet): la sidebar diventa fissa e stretta a sinistra */
-  @media (min-width: 700px) {
-    .Info {
-      position: fixed;
-      left: 0;
-      top: 0;
-      height: 100%;
-      width: 130px;
-      max-width: none;
-      margin: 0;
-      border-right: 2px solid black;
-      border-top: none;
-      border-bottom: none;
-      border-left: none;
-      overflow-y: auto;
+  @media (max-width: 600px) {
+    .sezione {
+      flex: 1 1 120px;
+      max-width: 150px;
+      padding: 10px;
     }
-    .Info h2 {
-      font-size: 0.9rem;
-    }
-    .Info p {
+    .sezione h2 {
       font-size: 0.75rem;
     }
-    .contenitore {
-      margin-left: 150px; /* spazio per non finire sotto la sidebar fissa */
+    .sezione p {
+      font-size: 0.7rem;
     }
   }
 </style>
@@ -84,8 +96,9 @@
 <h1>GardenPhysic archive </h1>
 <h2> Francesco & Slatorou </h2>
 
-<div class="Info">
-  <h2><b>Info:</b></h2>
+<!-- onclick alterna la classe "aperta" quando ci clicchi/tocchi sopra -->
+<div class="Info" onclick="this.classList.toggle('aperta')">
+  <h2><b>ℹ️ Info</b></h2>
   <p>Questo sito è stato fatto da dei nabbi assurdi, parliamo di due tardi che stanno diventando pro 2026 è passato 2027 il nostro anno programmazzione con claude stiamo solo vibando( però oh ci sta primo non forzate e prentendete troppo daye 67</p>
 </div>
 
