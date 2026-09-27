@@ -40,17 +40,18 @@
   <style>
   h1 {
     text-align: center;
-    white-space: nowrap;
+    white-space: nowrap; /* forza il titolo su una riga sola, anche se stretto */
   }
   h2 {
     text-align: center;
     font-size: clamp(0.8rem, 3vw, 1.3rem);
+    /* clamp(min, valore-fluido, max): il font si scala da solo in base allo schermo */
   }
   .contenitore {
-    display: flex;
-    flex-wrap: wrap;
+    display: flex; /* mette i .sezione in riga invece che uno sotto l'altro */
+    flex-wrap: wrap; /* se non c'entrano, vanno a capo invece di schiacciarsi */
     justify-content: center;
-    gap: 20px;
+    gap: 20px; /* spazio tra i riquadri, sostituisce il margin manuale */
     margin-top: 20px;
   }
   .sezione {
@@ -58,9 +59,10 @@
     color: white;
     border: 2px solid black;
     padding: 20px;
-    flex: 1 1 200px;
-    max-width: 250px;
-    box-sizing: border-box;
+    flex: 1 1 200px; 
+    /* grow=1 shrink=1 basis=200px: elastico, parte da 200px di larghezza */
+    max-width: 250px; /* non supera mai 250px, anche se c'è spazio */
+    box-sizing: border-box; /* padding e bordo inclusi nella larghezza, non aggiunti sopra */
   
   }
 
