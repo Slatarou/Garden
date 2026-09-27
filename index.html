@@ -7,18 +7,24 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Francesco (Khanex/Thepro5/bacca) , Red aka Slatarou">
 
+<!-- Font Google: Press Start 2P (stile pixel/retrò) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
 <style>
   body {
-    background-image: url("Yunah dream core(o sumiço)parte 4.jpg");
-    background-size: cover; 
+    background-image: url("thepro5sfondosito.jpeg");
+    background-size: cover;
     background-position: center;
     background-attachment: fixed;
     margin: 0;
   }
 
   h1 {
+    font-family: "Press Start 2P", system-ui; /* font pixel applicato al titolo */
     text-align: center;
-    white-space: nowrap;
+    font-size: clamp(0.9rem, 4vw, 1.8rem); /* più piccolo del solito, il font è "largo" */
   }
   h2 {
     text-align: center;
@@ -88,22 +94,21 @@
     box-sizing: border-box;
   }
 
-  /* NUOVO: riquadro con video di sfondo (usato solo su Serie/Anime) */
+  /* Riquadro con video di sfondo (usato solo su Serie/Anime) */
   .sezione-video {
-    position: relative;   /* necessario per posizionare il video dentro con "absolute" */
-    overflow: hidden;     /* taglia il video se sborda dai bordi arrotondati/dimensioni del box */
-    min-height: 150px;    /* altezza minima per dare spazio visibile al video */
+    position: relative;
+    overflow: hidden;
+    min-height: 150px;
   }
 
-  /* Il video vero e proprio: riempie tutto il riquadro e sta DIETRO al testo */
   .sezione-video video {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    object-fit: cover;  /* riempie il box senza deformare le proporzioni del video */
-    z-index: -1;         /* lo manda dietro al titolo/testo del riquadro */
+    object-fit: cover;
+    z-index: -1;
   }
 
   @media (max-width: 600px) {
@@ -129,7 +134,7 @@
 <h2> Francesco & Slatorou </h2>
 
 <div class="player-audio">
-  <audio controls>
+  <audio controls loop>
     <source src="Nightcore - Angel of Darkness [baBVGXfOBXA].mp3" type="audio/mpeg">
     Il tuo browser non supporta l'elemento audio.
   </audio>
@@ -142,11 +147,9 @@
 
 <div class="contenitore">
 
-  <!-- Riquadro Serie/Anime: ora ha ANCHE la classe "sezione-video" per il video di sfondo -->
   <div class="sezione sezione-video">
     <video autoplay muted loop playsinline>
       <source src="pinterestcom video396.mp4" type="video/mp4">
-      <!-- sostituisci NOME_VIDEO.mp4 col nome reale del tuo file video -->
     </video>
     <h2><b> Serie/Anime </b></h2>
     <p>Catalogo Episodi</p>
@@ -163,7 +166,7 @@
   </div>
 
   <div class="sezione">
-    <h2><b>Edit:</b></h2> 
+    <h2><b>Edit:</b></h2>
     <p>Edit assurdi degli autori</p>
   </div>
 
