@@ -16,25 +16,35 @@
     text-align: center;
     font-size: clamp(0.8rem, 3vw, 1.3rem);
   }
+
+  /* Barra laterale stretta, attaccata al bordo sinistro della finestra */
+  .Info {
+    position: fixed;   /* resta fissa nella posizione anche scorrendo la pagina */
+    left: 0;           /* attaccata al bordo sinistro */
+    top: 0;
+    height: 100%;      /* occupa tutta l'altezza dello schermo */
+    width: 100px;       /* MOLTO più stretta rispetto ai riquadri normali */
+    background-color: #f0f0f0;
+    color: black;
+    border-right: 2px solid black;
+    padding: 10px;
+    box-sizing: border-box;
+    overflow-y: auto;  /* se il testo è lungo, scorre dentro la barra */
+  }
+
+  /* Aggiungiamo spazio a sinistra del contenuto, per non farlo finire sotto la sidebar */
   .contenitore {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
     margin-top: 20px;
+    margin-left: 110px; /* spazio pari a larghezza sidebar (100px) + un po' */
   }
+
   .sezione {
     background-color: tomato;
     color: white;
-    border: 2px solid black;
-    padding: 20px;
-    flex: 1 1 200px;
-    max-width: 250px;
-    box-sizing: border-box;
-  }
-  .Info {
-    background-color: #f0f0f0;
-    color: black;
     border: 2px solid black;
     padding: 20px;
     flex: 1 1 200px;
@@ -50,12 +60,13 @@
 <h1>GardenPhysic archive </h1>
 <h2> Francesco & Slatorou </h2>
 
-<div class="contenitore">
+<!-- Sidebar fissa e stretta, fuori dal flusso normale della pagina -->
+<div class="Info">
+  <h2><b>Info:</b></h2>
+  <p>Questo sito è stato fatto da dei nabbi assurdi, parliamo di due tardi che stanno diventando pro 2026 è passato 2027 il nostro anno programmazzione con claude stiamo solo vibando( però oh ci sta primo non forzate e prentendete troppo daye 67</p>
+</div>
 
-  <div class="Info">
-    <h2><b>Info:</b></h2>
-    <p>Questo sito è stato fatto da dei nabbi assurdi, parliamo di due tardi che stanno diventando pro 2026 è passato 2027 il nostro anno programmazzione con claude stiamo solo vibando( però oh ci sta primo non forzate e prentendete troppo daye 67</p>
-  </div>
+<div class="contenitore">
 
   <div class="sezione">
     <h2><b> Serie/Anime </b></h2>
