@@ -7,14 +7,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Francesco (Khanex/Thepro5/bacca) , Red aka Slatarou">
 
-<!-- Font Google: Press Start 2P (stile pixel/retrò) -->
+<!-- Font Google: Press Start 2P -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
 <style>
+  /* Font applicato a TUTTO il sito (body eredita a tutti i figli) */
   body {
-    background-image: url("thepro5sfondosito.jpeg");
+    font-family: "Press Start 2P", system-ui;
+    background-image: url("Yunah dream core(o sumiço)parte 4.jpeg");
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
@@ -22,19 +24,15 @@
   }
 
   h1 {
-    font-family: "Press Start 2P", system-ui; /* font pixel applicato al titolo */
     text-align: center;
-    font-size: clamp(0.9rem, 4vw, 1.8rem); /* più piccolo del solito, il font è "largo" */
+    font-size: clamp(0.9rem, 4vw, 1.8rem);
   }
   h2 {
     text-align: center;
-    font-size: clamp(0.8rem, 3vw, 1.3rem);
+    font-size: clamp(0.6rem, 2.5vw, 1rem); /* ridotto perché il font pixel è più largo del normale */
   }
-
-  .player-audio {
-    display: flex;
-    justify-content: center;
-    margin: 15px 0;
+  p {
+    font-size: 0.7rem; /* anche i paragrafi ridotti per lo stesso motivo */
   }
 
   .Info {
@@ -61,12 +59,12 @@
   }
 
   .Info h2 {
-    font-size: 0.85rem;
+    font-size: 0.7rem;
     white-space: nowrap;
     margin: 0 0 8px 0;
   }
   .Info p {
-    font-size: 0.75rem;
+    font-size: 0.6rem;
     overflow-wrap: break-word;
     display: none;
   }
@@ -94,7 +92,7 @@
     box-sizing: border-box;
   }
 
-  /* Riquadro con video di sfondo (usato solo su Serie/Anime) */
+  /* Riquadro con video di sfondo (Serie/Anime) */
   .sezione-video {
     position: relative;
     overflow: hidden;
@@ -118,10 +116,10 @@
       padding: 10px;
     }
     .sezione h2 {
-      font-size: 0.75rem;
+      font-size: 0.6rem;
     }
     .sezione p {
-      font-size: 0.7rem;
+      font-size: 0.55rem;
     }
   }
 </style>
@@ -133,12 +131,10 @@
 <h1>GardenPhysic archive </h1>
 <h2> Francesco & Slatorou </h2>
 
-<div class="player-audio">
-  <audio controls loop>
-    <source src="Nightcore - Angel of Darkness [baBVGXfOBXA].mp3" type="audio/mpeg">
-    Il tuo browser non supporta l'elemento audio.
-  </audio>
-</div>
+<!-- AUDIO NASCOSTO: niente "controls", parte al primo click sulla pagina -->
+<audio id="musicaSfondo" loop>
+  <source src="Nightcore - Angel of Darkness [baBVGXfOBXA].mp3" type="audio/mpeg">
+</audio>
 
 <div class="Info" onclick="this.classList.toggle('aperta')">
   <h2><b>ℹ️ Info</b></h2>
@@ -147,6 +143,7 @@
 
 <div class="contenitore">
 
+  <!-- Sostituisci NOME_VIDEO.mp4 col nome ESATTO del tuo file video caricato -->
   <div class="sezione sezione-video">
     <video autoplay muted loop playsinline>
       <source src="pinterestcom video396.mp4" type="video/mp4">
@@ -171,6 +168,14 @@
   </div>
 
 </div>
+
+<!-- Script: avvia la musica al primo click ovunque sulla pagina -->
+<script>
+  document.body.addEventListener("click", function avviaMusica() {
+    document.getElementById("musicaSfondo").play();
+    document.body.removeEventListener("click", avviaMusica); // eseguito una sola volta
+  });
+</script>
 
 </body>
 </html>
