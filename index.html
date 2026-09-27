@@ -1,22 +1,61 @@
 <!DOCTYPE html>
 <html>
 <head>
-  
+
 <meta charset="UTF-8">
 <title>Garden Physic</title>
-
-   
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="author" content="Francesco (Khanex/Thepro5/bacca) , Red aka Slatarou">
+
+<style>
+  h1 {
+    text-align: center;
+    white-space: nowrap;
+  }
+  h2 {
+    text-align: center;
+    font-size: clamp(0.8rem, 3vw, 1.3rem);
+  }
+  .contenitore {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+  }
+  .sezione {
+    background-color: tomato;
+    color: white;
+    border: 2px solid black;
+    padding: 20px;
+    flex: 1 1 200px;
+    max-width: 250px;
+    box-sizing: border-box;
+  }
+  .Info {
+    background-color: #f0f0f0;
+    color: black;
+    border: 2px solid black;
+    padding: 20px;
+    flex: 1 1 200px;
+    max-width: 250px;
+    box-sizing: border-box;
+  }
+</style>
 
 </head>
 
 <body>
-  
+
 <h1>GardenPhysic archive </h1>
-<h2><em> Francesco & Slatorou </em></h2>
+<h2> Francesco & Slatorou </h2>
 
 <div class="contenitore">
+
+  <div class="Info">
+    <h2><b>Info:</b></h2>
+    <p>Questo sito è stato fatto da dei nabbi assurdi, parliamo di due tardi che stanno diventando pro 2026 è passato 2027 il nostro anno programmazzione con claude stiamo solo vibando( però oh ci sta primo non forzate e prentendete troppo daye 67</p>
+  </div>
 
   <div class="sezione">
     <h2><b> Serie/Anime </b></h2>
@@ -37,36 +76,6 @@
     <h2><b>Edit:</b></h2>
     <p>Edit assurdi degli autori</p>
   </div>
-  <style>
-  h1 {
-    text-align: center;
-    white-space: nowrap; /* forza il titolo su una riga sola, anche se stretto */
-  }
-  h2 {
-    text-align: center;
-    font-size: clamp(0.8rem, 3vw, 1.3rem);
-    /* clamp(min, valore-fluido, max): il font si scala da solo in base allo schermo */
-  }
-  .contenitore {
-    display: flex; /* mette i .sezione in riga invece che uno sotto l'altro */
-    flex-wrap: wrap; /* se non c'entrano, vanno a capo invece di schiacciarsi */
-    justify-content: center;
-    gap: 20px; /* spazio tra i riquadri, sostituisce il margin manuale */
-    margin-top: 20px;
-  }
-  .sezione {
-    background-color: tomato;
-    color: white;
-    border: 2px solid black;
-    padding: 20px;
-    flex: 1 1 200px; 
-    /* grow=1 shrink=1 basis=200px: elastico, parte da 200px di larghezza */
-    max-width: 250px; /* non supera mai 250px, anche se c'è spazio */
-    box-sizing: border-box; /* padding e bordo inclusi nella larghezza, non aggiunti sopra */
-  
-  }
-
-  </style>
 
 </div>
 
