@@ -8,6 +8,15 @@
 <meta name="author" content="Francesco (Khanex/Thepro5/bacca) , Red aka Slatarou">
 
 <style>
+  /* SFONDO DI TUTTA LA PAGINA */
+  body {
+    background-image: url("thepro5sfondosito.jpeg"); /* immagine di sfondo del sito */
+    background-size: cover;       /* riempie tutto lo schermo senza deformare l'immagine */
+    background-position: center;  /* centra l'immagine */
+    background-attachment: fixed; /* resta fissa anche scorrendo la pagina */
+    margin: 0;                    /* toglie il margine di default del body, per non lasciare bordi bianchi */
+  }
+
   h1 {
     text-align: center;
     white-space: nowrap;
@@ -17,7 +26,7 @@
     font-size: clamp(0.8rem, 3vw, 1.3rem);
   }
 
-  /* Sidebar sempre laterale, sempre fissa, su ogni dispositivo */
+  /* Sidebar laterale a scomparsa (Info) */
   .Info {
     position: fixed;
     left: 0;
@@ -25,13 +34,20 @@
     height: 100%;
     width: 40px;              /* chiusa: solo una striscia sottile */
     background-color: #f0f0f0;
-    border-right: 2px solid black;
     box-sizing: border-box;
     overflow: hidden;         /* nasconde il testo finché è chiusa */
     padding: 10px 8px;
     cursor: pointer;
     transition: width 0.3s ease; /* animazione fluida quando si apre/chiude */
     z-index: 100;
+
+    /* BORDO CON IMMAGINE al posto del semplice border-right nero */
+    border-style: solid;
+    border-width: 15px;
+    border-image: url("bordo.webp") 30 round;
+    /* url = il tuo file immagine del bordo
+       30 = quanti pixel dell'immagine "tagliare" per gli angoli (regola in base alla tua immagine)
+       round = ripete l'immagine lungo tutto il bordo per riempirlo, invece di stirarla o lasciarla vuota */
   }
 
   /* Quando ha la classe "aperta" (aggiunta via click), si allarga */
@@ -96,7 +112,6 @@
 <h1>GardenPhysic archive </h1>
 <h2> Francesco & Slatorou </h2>
 
-<!-- onclick alterna la classe "aperta" quando ci clicchi/tocchi sopra -->
 <div class="Info" onclick="this.classList.toggle('aperta')">
   <h2><b>ℹ️ Info</b></h2>
   <p>Questo sito è stato fatto da dei nabbi assurdi, parliamo di due tardi che stanno diventando pro 2026 è passato 2027 il nostro anno programmazzione con claude stiamo solo vibando( però oh ci sta primo non forzate e prentendete troppo daye 67</p>
