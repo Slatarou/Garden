@@ -8,13 +8,12 @@
 <meta name="author" content="Francesco (Khanex/Thepro5/bacca) , Red aka Slatarou">
 
 <style>
-  /* SFONDO DI TUTTA LA PAGINA */
   body {
-    background-image: url("Yunah dream core(o sumiço)parte 4.jpg"); /* immagine di sfondo del sito */
-    background-size: cover;       /* riempie tutto lo schermo senza deformare l'immagine */
-    background-position: center;  /* centra l'immagine */
-    background-attachment: fixed; /* resta fissa anche scorrendo la pagina */
-    margin: 0;                    /* toglie il margine di default del body, per non lasciare bordi bianchi */
+    background-image: url("thepro5sfondosito.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    margin: 0;
   }
 
   h1 {
@@ -26,31 +25,30 @@
     font-size: clamp(0.8rem, 3vw, 1.3rem);
   }
 
-  /* Sidebar laterale a scomparsa (Info) */
+  .player-audio {
+    display: flex;
+    justify-content: center;
+    margin: 15px 0;
+  }
+
   .Info {
     position: fixed;
     left: 0;
     top: 0;
     height: 100%;
-    width: 40px;              /* chiusa: solo una striscia sottile */
+    width: 40px;
     background-color: #f0f0f0;
     box-sizing: border-box;
-    overflow: hidden;         /* nasconde il testo finché è chiusa */
+    overflow: hidden;
     padding: 10px 8px;
     cursor: pointer;
-    transition: width 0.3s ease; /* animazione fluida quando si apre/chiude */
+    transition: width 0.3s ease;
     z-index: 100;
-
-    /* BORDO CON IMMAGINE al posto del semplice border-right nero */
     border-style: solid;
     border-width: 15px;
     border-image: url("bordo.webp") 30 round;
-    /* url = il tuo file immagine del bordo
-       30 = quanti pixel dell'immagine "tagliare" per gli angoli (regola in base alla tua immagine)
-       round = ripete l'immagine lungo tutto il bordo per riempirlo, invece di stirarla o lasciarla vuota */
   }
 
-  /* Quando ha la classe "aperta" (aggiunta via click), si allarga */
   .Info.aperta {
     width: 220px;
     overflow-y: auto;
@@ -64,10 +62,10 @@
   .Info p {
     font-size: 0.75rem;
     overflow-wrap: break-word;
-    display: none; /* testo nascosto finché la sidebar è chiusa */
+    display: none;
   }
   .Info.aperta p {
-    display: block; /* testo visibile solo quando aperta */
+    display: block;
   }
 
   .contenitore {
@@ -76,7 +74,7 @@
     justify-content: center;
     gap: 20px;
     margin-top: 20px;
-    margin-left: 50px; /* spazio per la striscia chiusa (40px + margine) */
+    margin-left: 50px;
     transition: margin-left 0.3s ease;
   }
 
@@ -88,6 +86,24 @@
     flex: 1 1 200px;
     max-width: 250px;
     box-sizing: border-box;
+  }
+
+  /* NUOVO: riquadro con video di sfondo (usato solo su Serie/Anime) */
+  .sezione-video {
+    position: relative;   /* necessario per posizionare il video dentro con "absolute" */
+    overflow: hidden;     /* taglia il video se sborda dai bordi arrotondati/dimensioni del box */
+    min-height: 150px;    /* altezza minima per dare spazio visibile al video */
+  }
+
+  /* Il video vero e proprio: riempie tutto il riquadro e sta DIETRO al testo */
+  .sezione-video video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  /* riempie il box senza deformare le proporzioni del video */
+    z-index: -1;         /* lo manda dietro al titolo/testo del riquadro */
   }
 
   @media (max-width: 600px) {
@@ -112,6 +128,13 @@
 <h1>GardenPhysic archive </h1>
 <h2> Francesco & Slatorou </h2>
 
+<div class="player-audio">
+  <audio controls>
+    <source src="Nightcore - Angel of Darkness [baBVGXfOBXA].mp3" type="audio/mpeg">
+    Il tuo browser non supporta l'elemento audio.
+  </audio>
+</div>
+
 <div class="Info" onclick="this.classList.toggle('aperta')">
   <h2><b>ℹ️ Info</b></h2>
   <p>Questo sito è stato fatto da dei nabbi assurdi, parliamo di due tardi che stanno diventando pro 2026 è passato 2027 il nostro anno programmazzione con claude stiamo solo vibando( però oh ci sta primo non forzate e prentendete troppo daye 67</p>
@@ -119,7 +142,12 @@
 
 <div class="contenitore">
 
-  <div class="sezione">
+  <!-- Riquadro Serie/Anime: ora ha ANCHE la classe "sezione-video" per il video di sfondo -->
+  <div class="sezione sezione-video">
+    <video autoplay muted loop playsinline>
+      <source src="pinterestcom video396.mp4" type="video/mp4">
+      <!-- sostituisci NOME_VIDEO.mp4 col nome reale del tuo file video -->
+    </video>
     <h2><b> Serie/Anime </b></h2>
     <p>Catalogo Episodi</p>
   </div>
