@@ -1,5 +1,3 @@
-HTML: 
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -22,6 +20,7 @@ HTML:
     background-position: center;
     background-attachment: fixed;
     margin: 0;
+    padding-left: 45px; /* MODIFICATO: spazio per la sidebar chiusa, così il titolo non ci finisce sotto */
   }
 
   h1 {
@@ -36,6 +35,7 @@ HTML:
     font-size: 0.7rem;
   }
 
+  /* ===== SIDEBAR INFO ===== */
   .Info {
     position: fixed;
     left: 0;
@@ -45,13 +45,11 @@ HTML:
     background-color: #f0f0f0;
     box-sizing: border-box;
     overflow: hidden;
-    padding: 10px 8px;
+    padding: 10px 6px;
     cursor: pointer;
     transition: width 0.3s ease;
     z-index: 100;
-    border-style: solid;
-    border-width: 15px;
-    border-image: url("bordo.webp") 30 round;
+    border-right: 3px solid black; /* MODIFICATO: bordo semplice, border-image su 40px si rompeva */
   }
 
   .Info.aperta {
@@ -63,6 +61,7 @@ HTML:
     font-size: 0.7rem;
     white-space: nowrap;
     margin: 0 0 8px 0;
+    overflow: hidden; /* NUOVO: taglia il testo che non ci sta */
   }
   .Info p {
     font-size: 0.6rem;
@@ -73,48 +72,50 @@ HTML:
     display: block;
   }
 
+  /* ===== CONTENITORE RIQUADRI ===== */
   .contenitore {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
     margin-top: 20px;
-    margin-left: 50px;
-    transition: margin-left 0.3s ease;
+    margin-left: 0; /* MODIFICATO: tolto 50px, ora ci pensa il padding-left del body */
   }
 
-  /* TOLTO background-color: tomato. Ora ogni .sezione è "vuota" di sfondo,
-     pronta per ricevere un'immagine diversa ognuna tramite style inline nell'HTML */
+  /* ===== RIQUADRI ===== */
   .sezione {
-    position: relative;      /* necessario per far stare il testo sopra l'eventuale immagine */
+    position: relative;
     color: white;
     border: 2px solid black;
     padding: 20px;
     flex: 1 1 200px;
     max-width: 250px;
-    min-height: 150px;       /* altezza minima, utile quando c'è un'immagine di sfondo */
+    min-height: 150px;
     box-sizing: border-box;
-    background-size: cover;      /* se metti un'immagine, riempie tutto il box */
-    background-position: center; /* e resta centrata */
-
-    /* Testo sempre leggibile anche sopra immagini chiare o scure */
+    background-size: cover;
+    background-position: center;
     text-shadow: 1px 1px 3px black;
+    overflow: hidden;     /* NUOVO: taglia video/overlay che sborda */
+    isolation: isolate;   /* NUOVO: crea un contesto z-index isolato, così il video non finisce dietro a tutta la pagina */
   }
 
-
+  /* Overlay scuro sopra al video/immagine per far risaltare il testo */
   .sezione::before {
     content: "";
     position: absolute;
     top: 0; left: 0; right: 0; bottom: 0;
     background-color: rgba(0,0,0,0.3);
+    z-index: 1;           /* NUOVO: sopra il video (0) ma sotto il testo (2) */
+    pointer-events: none; /* NUOVO: non blocca i click */
   }
+
+  /* Testo sopra a tutto */
   .sezione h2, .sezione p {
     position: relative;
-    z-index: 1;
+    z-index: 2;           /* MODIFICATO: 2, sopra l'overlay */
   }
-  
 
-  /* Riquadro con video di sfondo (Serie/Anime) - stessa logica ma con <video> invece di immagine */
+  /* Video di sfondo dentro il riquadro */
   .sezione-video video {
     position: absolute;
     top: 0;
@@ -122,14 +123,11 @@ HTML:
     width: 100%;
     height: 100%;
     object-fit: cover;
-    z-index: -1;
+    z-index: 0;           /* MODIFICATO: era -1 (finiva dietro a tutto), ora 0 dentro il riquadro isolato */
   }
-  .sezione-video h2,
-  .sezione-video p {
-    position: relative;
-    z-index: 1;
-  }
+  /* RIMOSSO: blocco duplicato .sezione-video h2, p (già coperto da .sezione h2, .sezione p) */
 
+  /* ===== TELEFONO ===== */
   @media (max-width: 600px) {
     .sezione {
       flex: 1 1 120px;
@@ -152,18 +150,20 @@ HTML:
 <h1>GardenPhysic archive </h1>
 <h2> Francesco & Slatorou </h2>
 
+<!-- Musica di sottofondo: nascosta, parte al primo click -->
 <audio id="musicaSfondo" loop>
   <source src="Nightcore - Angel of Darkness [baBVGXfOBXA].mp3" type="audio/mpeg">
 </audio>
 
+<!-- Sidebar: chiusa mostra solo l'icona, al click si apre -->
 <div class="Info" onclick="this.classList.toggle('aperta')">
-  <h2><b>ℹ️ Info</b></h2>
+  <h2><b>ℹ️</b></h2> <!-- MODIFICATO: solo icona, "Info" era troppo largo per 40px -->
   <p>Questo sito è stato fatto da dei nabbi assurdi, parliamo di due tardi che stanno diventando pro 2026 è passato 2027 il nostro anno programmazzione con claude stiamo solo vibando( però oh ci sta primo non forzate e prentendete troppo daye 67</p>
 </div>
 
 <div class="contenitore">
 
-  <!-- Serie/Anime: usa il video come sfondo -->
+  <!-- Serie/Anime: video di sfondo -->
   <div class="sezione sezione-video">
     <video autoplay muted loop playsinline>
       <source src="pinterestcom video396.mp4" type="video/mp4">
@@ -172,24 +172,37 @@ HTML:
     <p>Catalogo Episodi</p>
   </div>
 
-  <!-- Libri: aggiungi qui la tua immagine, sostituendo NOME_IMMAGINE.jpg -->
-  <div class="sezione" style="background-image: url('NOME_IMMAGINE.jpg');">
+  <!-- Libri: video di sfondo (commento aggiornato) -->
+  <div class="sezione sezione-video">
+    <video autoplay muted loop playsinline>
+      <source src="skymen__pindown.io_1790603779.mp4" type="video/mp4">
+    </video>
     <h2>Libri</h2>
+    <p>Biblioteca di Alessandria Theproese.</p> <!-- NUOVO: rimesso il paragrafo che avevi tolto -->
   </div>
 
-  <!-- App: aggiungi qui la tua immagine, sostituendo NOME_IMMAGINE.jpg -->
-  <div class="sezione" style="background-image: url('NOME_IMMAGINE.jpg');">
+  <!-- App: video di sfondo -->
+  <div class="sezione sezione-video">
+    <video autoplay muted loop playsinline>
+      <source src="gonzalezaxelcdh_pindown.io_1790602242.mp4" type="video/mp4">
+    </video>
     <h2>App</h2>
+    <p>Sezione dedicata alle app.</p> <!-- NUOVO: rimesso il paragrafo -->
   </div>
 
-  <!-- Edit: aggiungi qui la tua immagine, sostituendo NOME_IMMAGINE.jpg -->
-  <div class="sezione" style="background-image: url('.jpg');">
+  <!-- Edit: video di sfondo -->
+  <div class="sezione sezione-video">
+    <video autoplay muted loop playsinline>
+      <source src="ustornal_pindown.io_1790531911.mp4" type="video/mp4">
+    </video>
     <h2><b>Edit:</b></h2>
+    <p>Edit assurdi degli autori</p> <!-- NUOVO: rimesso il paragrafo -->
   </div>
 
 </div>
 
 <script>
+  /* Avvia la musica al primo click ovunque (i browser bloccano l'autoplay audio) */
   document.body.addEventListener("click", function avviaMusica() {
     document.getElementById("musicaSfondo").play();
     document.body.removeEventListener("click", avviaMusica);
