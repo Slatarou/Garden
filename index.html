@@ -2,17 +2,19 @@
 <html>
 <head>
 
+<!-- [ORIGINALE] Meta dati e titolo del sito -->
 <meta charset="UTF-8">
-<title>Garden Physic</title>
+<title>Darkness archive</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="author" content="Francesco (Khanex/Thepro5/bacca) , Red aka Slatarou">
+<meta name="author" content="Slatarou's Cave">
 
-<!-- Font Google: Press Start 2P -->
+<!-- [ORIGINALE] Font Google: Press Start 2P -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
 
 <style>
+  /* [MODIFICATO] Aggiunto padding-bottom per lasciare spazio in basso al player fisso */
   body {
     font-family: "Press Start 2P", system-ui;
     background-image: url("Yunah dream core(o sumiço)parte 4.jpg");
@@ -21,8 +23,10 @@
     background-attachment: fixed;
     margin: 0;
     padding-left: 45px; /* spazio per la sidebar chiusa, così il titolo non ci finisce sotto */
+    padding-bottom: 150px; /* [NUOVO] evita che il player copra le card in fondo */
   }
 
+  /* [ORIGINALE] Dimensioni titoli e paragrafi */
   h1 {
     text-align: center;
     font-size: clamp(0.9rem, 4vw, 1.8rem);
@@ -35,7 +39,7 @@
     font-size: 0.7rem;
   }
 
-  /* ===== SIDEBAR INFO ===== */
+  /* [ORIGINALE] ===== SIDEBAR INFO ===== */
   .Info {
     position: fixed;
     left: 0;
@@ -76,7 +80,7 @@
     display: block;
   }
 
-  /* ===== CONTENITORE RIQUADRI ===== */
+  /* [ORIGINALE] ===== CONTENITORE RIQUADRI ===== */
   .contenitore {
     display: flex;
     flex-wrap: wrap;
@@ -86,7 +90,7 @@
     margin-left: 0;
   }
 
-  /* ===== RIQUADRI ===== */
+  /* [ORIGINALE] ===== RIQUADRI ===== */
   .sezione {
     position: relative;
     color: white;
@@ -103,7 +107,7 @@
     isolation: isolate; /* contesto z-index isolato: il video non finisce dietro alla pagina */
   }
 
-  /* Overlay scuro sopra al video per far risaltare il testo */
+  /* [ORIGINALE] Overlay scuro sopra al video per far risaltare il testo */
   .sezione::before {
     content: "";
     position: absolute;
@@ -113,13 +117,13 @@
     pointer-events: none;
   }
 
-  /* Testo sopra a tutto */
+  /* [ORIGINALE] Testo sopra a tutto */
   .sezione h2, .sezione p {
     position: relative;
     z-index: 2;
   }
 
-  /* Video di sfondo dentro il riquadro */
+  /* [ORIGINALE] Video di sfondo dentro il riquadro */
   .sezione-video video {
     position: absolute;
     top: 0;
@@ -130,7 +134,160 @@
     z-index: 0;
   }
 
-  /* ===== TELEFONO ===== */
+  /* [NUOVO] ===== PLAYER STILE WINDOWS MEDIA PLAYER ===== */
+  .wmp-player {
+    position: fixed;
+    bottom: 15px;
+    right: 15px;
+    width: 340px;
+    aspect-ratio: 1000 / 360; /* mantiene le proporzioni dell'immagine */
+    z-index: 200; /* sopra sidebar e card */
+    user-select: none;
+    filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
+  }
+
+  /* [NUOVO] Immagine di sfondo del player */
+  .wmp-bg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    pointer-events: none;
+    border-radius: 30px;
+  }
+
+  /* [NUOVO] Base per i pulsanti invisibili sovrapposti all'immagine */
+  .wmp-btn {
+    position: absolute;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    z-index: 3;
+  }
+
+  /* [NUOVO] Pulsante centrale Play / Pausa (sopra la sfera blu) */
+  .wmp-play {
+    left: 6.5%;
+    top: 22%;
+    width: 15%;
+    height: 55%;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle, rgba(140,175,215,0.65), rgba(80,115,155,0.85));
+    color: #1c2d42;
+    font-size: 16px;
+    font-weight: bold;
+    transition: filter 0.15s;
+  }
+  .wmp-play:hover {
+    filter: brightness(1.2);
+  }
+
+  /* [NUOVO] Zone cliccabili per Precedente, Successiva e Stop */
+  .wmp-prev {
+    left: 1.5%;
+    top: 38%;
+    width: 5%;
+    height: 24%;
+  }
+  .wmp-next {
+    left: 21.5%;
+    top: 38%;
+    width: 5%;
+    height: 24%;
+  }
+  .wmp-stop {
+    left: 11%;
+    top: 78%;
+    width: 6%;
+    height: 12%;
+  }
+
+  /* [NUOVO] Display blu che copre la scritta statica dell'immagine e mostra i dati reali */
+  .wmp-screen {
+    position: absolute;
+    left: 27%;
+    top: 34%;
+    width: 59%;
+    height: 33%;
+    background: linear-gradient(180deg, #7ea8d4 0%, #5a8bc0 50%, #7ea8d4 100%);
+    border-radius: 4px;
+    padding: 4px 8px;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    text-shadow: 0 1px 1px rgba(0,0,0,0.4);
+    z-index: 2;
+    overflow: hidden;
+  }
+
+  .wmp-status {
+    font-size: 8px;
+    opacity: 0.9;
+  }
+
+  .wmp-bottom-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .wmp-title {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-weight: bold;
+    font-size: 9px;
+  }
+
+  .wmp-time {
+    font-size: 9px;
+    flex-shrink: 0;
+  }
+
+  /* [NUOVO] Slider per Volume e Seek (avanzamento brano) */
+  .wmp-slider {
+    position: absolute;
+    z-index: 3;
+    -webkit-appearance: none;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+    margin: 0;
+  }
+
+  .wmp-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 10px;
+    background: #d8e6f5;
+    border: 1px solid #355273;
+    border-radius: 2px;
+  }
+
+  .wmp-vol {
+    left: 34%;
+    top: 71%;
+    width: 20%;
+    height: 12%;
+  }
+
+  .wmp-seek {
+    left: 63%;
+    top: 71%;
+    width: 22%;
+    height: 12%;
+  }
+
+  /* [MODIFICATO] Responsive telefono: aggiunta riduzione del player */
   @media (max-width: 600px) {
     .sezione {
       flex: 1 1 120px;
@@ -143,6 +300,11 @@
     .sezione p {
       font-size: 0.55rem;
     }
+    .wmp-player { /* [NUOVO] */
+      width: 280px;
+      right: 10px;
+      bottom: 10px;
+    }
   }
 </style>
 
@@ -150,20 +312,20 @@
 
 <body>
 
+<!-- [ORIGINALE] Intestazioni -->
 <h1>GardenPhysic archive </h1>
 <h2> Francesco & Slatorou </h2>
 
-<!-- Musica di sottofondo: nascosta, parte al primo click -->
-<audio id="musicaSfondo" loop>
-  <source src="Nightcore - Angel of Darkness [baBVGXfOBXA].mp3" type="audio/mpeg">
-</audio>
+<!-- [MODIFICATO] Rimosso <source> fisso: ora la traccia viene caricata via JS dalla playlist -->
+<audio id="musicaSfondo"></audio>
 
-<!-- Sidebar: chiusa mostra solo l'icona, al click si apre -->
+<!-- [ORIGINALE] Sidebar: chiusa mostra solo l'icona, al click si apre -->
 <div class="Info" onclick="this.classList.toggle('aperta')">
   <h2><b>ℹ️</b></h2>
   <p>Questo sito è stato fatto da dei nabbi assurdi, parliamo di due tardi che stanno diventando pro 2026 è passato 2027 il nostro anno programmazzo con claude stiamo solo vibando( però oh ci sta primo non forzate e prentendete troppo daye 67</p>
 </div>
 
+<!-- [ORIGINALE] Contenitore sezioni con video di sfondo -->
 <div class="contenitore">
 
   <!-- Serie/Anime: video di sfondo -->
@@ -175,7 +337,7 @@
     <p>Catalogo Episodi</p>
   </div>
 
-  <!-- Libri: video di sfondo, solo titolo (paragrafo tolto come volevi) -->
+  <!-- Libri: video di sfondo, solo titolo -->
   <div class="sezione sezione-video">
     <video autoplay muted loop playsinline>
       <source src="skymen__pindown.io_1790603779.mp4" type="video/mp4">
@@ -201,10 +363,132 @@
 
 </div>
 
+<!-- [NUOVO] Markup del player grafico con controlli sovrapposti -->
+<!-- event.stopPropagation() evita che un click sul player attivi l'avvio globale sul body -->
+<div class="wmp-player" onclick="event.stopPropagation()">
+  <img src="player.png" alt="Player" class="wmp-bg">
+
+  <button class="wmp-btn wmp-prev" id="btnPrev" title="Traccia precedente"></button>
+  <button class="wmp-btn wmp-play" id="btnPlay" title="Play / Pausa">▶</button>
+  <button class="wmp-btn wmp-next" id="btnNext" title="Traccia successiva"></button>
+  <button class="wmp-btn wmp-stop" id="btnStop" title="Stop"></button>
+
+  <div class="wmp-screen">
+    <div class="wmp-status" id="trackStatus">Paused</div>
+    <div class="wmp-bottom-row">
+      <div class="wmp-title" id="trackTitle">Caricamento...</div>
+      <div class="wmp-time" id="trackTime">00:00</div>
+    </div>
+  </div>
+
+  <input type="range" class="wmp-slider wmp-vol" id="volSlider" min="0" max="1" step="0.05" value="0.7" title="Volume">
+  <input type="range" class="wmp-slider wmp-seek" id="seekSlider" min="0" max="100" value="0" title="Posizione">
+</div>
+
 <script>
-  /* Avvia la musica al primo click ovunque (i browser bloccano l'autoplay audio) */
+  /* [NUOVO] Lista brani: aggiungi qui altre canzoni */
+  const playlist = [
+    {
+      titolo: "Nightcore - Angel of Darkness",
+      file: "Nightcore - Angel of Darkness [baBVGXfOBXA].mp3"
+    },
+    {
+      titolo: "Seconda Canzone (esempio)",
+      file: "nome_file_2.mp3"
+    }
+  ];
+
+  /* [NUOVO] Riferimenti agli elementi DOM del player */
+  const audio = document.getElementById("musicaSfondo");
+  const btnPlay = document.getElementById("btnPlay");
+  const btnPrev = document.getElementById("btnPrev");
+  const btnNext = document.getElementById("btnNext");
+  const btnStop = document.getElementById("btnStop");
+  const trackTitle = document.getElementById("trackTitle");
+  const trackStatus = document.getElementById("trackStatus");
+  const trackTime = document.getElementById("trackTime");
+  const volSlider = document.getElementById("volSlider");
+  const seekSlider = document.getElementById("seekSlider");
+
+  let tracciaAttuale = 0;
+
+  /* [NUOVO] Carica un brano dalla playlist (con modulo per fare il giro completo) */
+  function caricaTraccia(indice, avviaSubito = false) {
+    tracciaAttuale = (indice + playlist.length) % playlist.length;
+    audio.src = playlist[tracciaAttuale].file;
+    trackTitle.textContent = playlist[tracciaAttuale].titolo;
+    trackTime.textContent = "00:00";
+    seekSlider.value = 0;
+
+    if (avviaSubito) {
+      audio.play().catch(() => {});
+    }
+  }
+
+  /* [NUOVO] Converte i secondi in formato MM:SS */
+  function formattaTempo(secondi) {
+    if (isNaN(secondi)) return "00:00";
+    const min = Math.floor(secondi / 60);
+    const sec = Math.floor(secondi % 60);
+    return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
+  }
+
+  /* [NUOVO] Controlli trasporto: Play/Pausa, Stop, Precedente, Successiva, Auto-next */
+  btnPlay.addEventListener("click", () => {
+    if (audio.paused) {
+      audio.play();
+    } else {
+      audio.pause();
+    }
+  });
+
+  btnStop.addEventListener("click", () => {
+    audio.pause();
+    audio.currentTime = 0;
+  });
+
+  btnPrev.addEventListener("click", () => caricaTraccia(tracciaAttuale - 1, true));
+  btnNext.addEventListener("click", () => caricaTraccia(tracciaAttuale + 1, true));
+  audio.addEventListener("ended", () => caricaTraccia(tracciaAttuale + 1, true));
+
+  /* [NUOVO] Sincronizzazione interfaccia con lo stato dell'audio */
+  audio.addEventListener("play", () => {
+    btnPlay.textContent = "❚❚";
+    trackStatus.textContent = "Playing: 128 K bits/second";
+  });
+
+  audio.addEventListener("pause", () => {
+    btnPlay.textContent = "▶";
+    trackStatus.textContent = "Paused";
+  });
+
+  audio.addEventListener("timeupdate", () => {
+    trackTime.textContent = formattaTempo(audio.currentTime);
+    if (audio.duration) {
+      seekSlider.value = (audio.currentTime / audio.duration) * 100;
+    }
+  });
+
+  /* [NUOVO] Seek e Volume */
+  seekSlider.addEventListener("input", () => {
+    if (audio.duration) {
+      audio.currentTime = (seekSlider.value / 100) * audio.duration;
+    }
+  });
+
+  audio.volume = volSlider.value;
+  volSlider.addEventListener("input", () => {
+    audio.volume = volSlider.value;
+  });
+
+  /* [NUOVO] Inizializza la prima canzone senza far partire l'audio prima del click */
+  caricaTraccia(0, false);
+
+  /* [ORIGINALE / MODIFICATO] Avvia la musica al primo click ovunque (adattato al nuovo <audio>) */
   document.body.addEventListener("click", function avviaMusica() {
-    document.getElementById("musicaSfondo").play();
+    if (audio.paused) {
+      audio.play().catch(() => {});
+    }
     document.body.removeEventListener("click", avviaMusica);
   });
 </script>
