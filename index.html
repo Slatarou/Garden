@@ -22,8 +22,8 @@
     background-position: center;
     background-attachment: fixed;
     margin: 0;
-    padding-left: 45px; /* spazio per la sidebar chiusa, così il titolo non ci finisce sotto */
-    padding-bottom: 150px; /* [NUOVO] evita che il player copra le card in fondo */
+    padding-left: 45px;
+    padding-bottom: 150px;
   }
 
   /* [ORIGINALE] Dimensioni titoli e paragrafi */
@@ -53,8 +53,6 @@
     cursor: pointer;
     transition: width 0.3s ease;
     z-index: 100;
-
-    /* RIMESSO: bordo con immagine come prima */
     border-style: solid;
     border-width: 15px;
     border-image: url("bordo.webp") 30 round;
@@ -104,10 +102,9 @@
     background-position: center;
     text-shadow: 1px 1px 3px black;
     overflow: hidden;
-    isolation: isolate; /* contesto z-index isolato: il video non finisce dietro alla pagina */
+    isolation: isolate;
   }
 
-  /* [ORIGINALE] Overlay scuro sopra al video per far risaltare il testo */
   .sezione::before {
     content: "";
     position: absolute;
@@ -117,13 +114,11 @@
     pointer-events: none;
   }
 
-  /* [ORIGINALE] Testo sopra a tutto */
   .sezione h2, .sezione p {
     position: relative;
     z-index: 2;
   }
 
-  /* [ORIGINALE] Video di sfondo dentro il riquadro */
   .sezione-video video {
     position: absolute;
     top: 0;
@@ -134,28 +129,27 @@
     z-index: 0;
   }
 
-  /* [NUOVO] ===== PLAYER STILE WINDOWS MEDIA PLAYER ===== */
+  /* [MODIFICATO] ===== PLAYER STILE WINDOWS MEDIA PLAYER ===== */
   .wmp-player {
     position: fixed;
     bottom: 15px;
     right: 15px;
-    width: 340px;
-    aspect-ratio: 1000 / 360; /* mantiene le proporzioni dell'immagine */
-    z-index: 200; /* sopra sidebar e card */
+    width: 420px;
+    aspect-ratio: 1000 / 360;
+    z-index: 200;
     user-select: none;
+    border-radius: 999px;
+    overflow: hidden;
     filter: drop-shadow(0 6px 12px rgba(0,0,0,0.5));
   }
 
-  /* [NUOVO] Immagine di sfondo del player */
   .wmp-bg {
     width: 100%;
     height: 100%;
     display: block;
     pointer-events: none;
-    border-radius: 30px;
   }
 
-  /* [NUOVO] Base per i pulsanti invisibili sovrapposti all'immagine */
   .wmp-btn {
     position: absolute;
     background: transparent;
@@ -165,56 +159,56 @@
     z-index: 3;
   }
 
-  /* [NUOVO] Pulsante centrale Play / Pausa (sopra la sfera blu) */
+  /* [MODIFICATO] Centrato meglio sulla sfera blu senza sbordare */
   .wmp-play {
-    left: 6.5%;
-    top: 22%;
-    width: 15%;
-    height: 55%;
+    left: 11.4%;
+    top: 24%;
+    width: 14.2%;
+    height: 52%;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: radial-gradient(circle, rgba(140,175,215,0.65), rgba(80,115,155,0.85));
-    color: #1c2d42;
-    font-size: 16px;
+    background: radial-gradient(circle, rgba(165,198,232,0.55), rgba(85,120,160,0.78));
+    color: #162638;
+    font-size: 18px;
     font-weight: bold;
     transition: filter 0.15s;
   }
   .wmp-play:hover {
-    filter: brightness(1.2);
+    filter: brightness(1.18);
   }
 
-  /* [NUOVO] Zone cliccabili per Precedente, Successiva e Stop */
+  /* [MODIFICATO] Allineati ai bordi del cerchio */
   .wmp-prev {
-    left: 1.5%;
-    top: 38%;
-    width: 5%;
-    height: 24%;
+    left: 6.2%;
+    top: 40%;
+    width: 4.5%;
+    height: 20%;
   }
   .wmp-next {
-    left: 21.5%;
-    top: 38%;
-    width: 5%;
-    height: 24%;
+    left: 26.2%;
+    top: 40%;
+    width: 4.5%;
+    height: 20%;
   }
   .wmp-stop {
-    left: 11%;
+    left: 16%;
     top: 78%;
-    width: 6%;
-    height: 12%;
+    width: 5.5%;
+    height: 11%;
   }
 
-  /* [NUOVO] Display blu che copre la scritta statica dell'immagine e mostra i dati reali */
+  /* [MODIFICATO] Ristretto dentro la finestra blu originale, così non copre più >| né le barre */
   .wmp-screen {
     position: absolute;
-    left: 27%;
-    top: 34%;
-    width: 59%;
-    height: 33%;
-    background: linear-gradient(180deg, #7ea8d4 0%, #5a8bc0 50%, #7ea8d4 100%);
-    border-radius: 4px;
-    padding: 4px 8px;
+    left: 34.4%;
+    top: 33.5%;
+    width: 48.2%;
+    height: 31%;
+    background: linear-gradient(180deg, #86b0dc 0%, #5b8cc2 52%, #7ca6d4 100%);
+    border-radius: 3px;
+    padding: 3px 7px;
     box-sizing: border-box;
     display: flex;
     flex-direction: column;
@@ -222,14 +216,17 @@
     color: #ffffff;
     font-family: Arial, sans-serif;
     font-size: 9px;
-    text-shadow: 0 1px 1px rgba(0,0,0,0.4);
+    text-shadow: 0 1px 1px rgba(0,0,0,0.45);
     z-index: 2;
     overflow: hidden;
   }
 
   .wmp-status {
-    font-size: 8px;
-    opacity: 0.9;
+    font-size: 7.5px;
+    opacity: 0.95;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .wmp-bottom-row {
@@ -248,11 +245,11 @@
   }
 
   .wmp-time {
-    font-size: 9px;
+    font-size: 8.5px;
     flex-shrink: 0;
   }
 
-  /* [NUOVO] Slider per Volume e Seek (avanzamento brano) */
+  /* [MODIFICATO] Slider allineati alle due barre grigie */
   .wmp-slider {
     position: absolute;
     z-index: 3;
@@ -261,33 +258,32 @@
     background: transparent;
     cursor: pointer;
     margin: 0;
+    height: 12px;
   }
 
   .wmp-slider::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 10px;
-    height: 10px;
-    background: #d8e6f5;
+    width: 9px;
+    height: 11px;
+    background: #dce9f7;
     border: 1px solid #355273;
     border-radius: 2px;
   }
 
   .wmp-vol {
-    left: 34%;
-    top: 71%;
-    width: 20%;
-    height: 12%;
+    left: 39.2%;
+    top: 66.2%;
+    width: 16.2%;
   }
 
   .wmp-seek {
-    left: 63%;
-    top: 71%;
-    width: 22%;
-    height: 12%;
+    left: 63.8%;
+    top: 66.2%;
+    width: 18.2%;
   }
 
-  /* [MODIFICATO] Responsive telefono: aggiunta riduzione del player */
+  /* [MODIFICATO] Responsive telefono */
   @media (max-width: 600px) {
     .sezione {
       flex: 1 1 120px;
@@ -300,10 +296,20 @@
     .sezione p {
       font-size: 0.55rem;
     }
-    .wmp-player { /* [NUOVO] */
-      width: 280px;
+    .wmp-player {
+      width: 310px;
       right: 10px;
       bottom: 10px;
+    }
+    .wmp-play {
+      font-size: 14px;
+    }
+    .wmp-screen {
+      font-size: 7.5px;
+      padding: 2px 5px;
+    }
+    .wmp-status {
+      font-size: 6.5px;
     }
   }
 </style>
@@ -313,22 +319,21 @@
 <body>
 
 <!-- [ORIGINALE] Intestazioni -->
-<h1>GardenPhysic archive </h1>
-<h2> Francesco & Slatorou </h2>
+<h1>Darkness archive </h1>
+<h2> Slatarou's Cave </h2>
 
 <!-- [MODIFICATO] Rimosso <source> fisso: ora la traccia viene caricata via JS dalla playlist -->
 <audio id="musicaSfondo"></audio>
 
-<!-- [ORIGINALE] Sidebar: chiusa mostra solo l'icona, al click si apre -->
+<!-- [ORIGINALE] Sidebar -->
 <div class="Info" onclick="this.classList.toggle('aperta')">
   <h2><b>ℹ️</b></h2>
-  <p>Questo sito è stato fatto da dei nabbi assurdi, parliamo di due tardi che stanno diventando pro 2026 è passato 2027 il nostro anno programmazzo con claude stiamo solo vibando( però oh ci sta primo non forzate e prentendete troppo daye 67</p>
+  <p>Questo sito SARA COMPLETAMENTE VIBECODATOOOOOOOOOOOOOOOOOOOO</p>
 </div>
 
 <!-- [ORIGINALE] Contenitore sezioni con video di sfondo -->
 <div class="contenitore">
 
-  <!-- Serie/Anime: video di sfondo -->
   <div class="sezione sezione-video">
     <video autoplay muted loop playsinline>
       <source src="pinterestcom video396.mp4" type="video/mp4">
@@ -337,7 +342,6 @@
     <p>Catalogo Episodi</p>
   </div>
 
-  <!-- Libri: video di sfondo, solo titolo -->
   <div class="sezione sezione-video">
     <video autoplay muted loop playsinline>
       <source src="skymen__pindown.io_1790603779.mp4" type="video/mp4">
@@ -345,7 +349,6 @@
     <h2>Libri</h2>
   </div>
 
-  <!-- App: video di sfondo, solo titolo -->
   <div class="sezione sezione-video">
     <video autoplay muted loop playsinline>
       <source src="gonzalezaxelcdh_pindown.io_1790602242.mp4" type="video/mp4">
@@ -353,7 +356,6 @@
     <h2>App</h2>
   </div>
 
-  <!-- Edit: video di sfondo, solo titolo -->
   <div class="sezione sezione-video">
     <video autoplay muted loop playsinline>
       <source src="ustornal_pindown.io_1790531911.mp4" type="video/mp4">
@@ -364,7 +366,6 @@
 </div>
 
 <!-- [NUOVO] Markup del player grafico con controlli sovrapposti -->
-<!-- event.stopPropagation() evita che un click sul player attivi l'avvio globale sul body -->
 <div class="wmp-player" onclick="event.stopPropagation()">
   <img src="player.png" alt="Player" class="wmp-bg">
 
@@ -398,7 +399,6 @@
     }
   ];
 
-  /* [NUOVO] Riferimenti agli elementi DOM del player */
   const audio = document.getElementById("musicaSfondo");
   const btnPlay = document.getElementById("btnPlay");
   const btnPrev = document.getElementById("btnPrev");
@@ -412,7 +412,6 @@
 
   let tracciaAttuale = 0;
 
-  /* [NUOVO] Carica un brano dalla playlist (con modulo per fare il giro completo) */
   function caricaTraccia(indice, avviaSubito = false) {
     tracciaAttuale = (indice + playlist.length) % playlist.length;
     audio.src = playlist[tracciaAttuale].file;
@@ -425,7 +424,6 @@
     }
   }
 
-  /* [NUOVO] Converte i secondi in formato MM:SS */
   function formattaTempo(secondi) {
     if (isNaN(secondi)) return "00:00";
     const min = Math.floor(secondi / 60);
@@ -433,7 +431,6 @@
     return `${String(min).padStart(2, "0")}:${String(sec).padStart(2, "0")}`;
   }
 
-  /* [NUOVO] Controlli trasporto: Play/Pausa, Stop, Precedente, Successiva, Auto-next */
   btnPlay.addEventListener("click", () => {
     if (audio.paused) {
       audio.play();
@@ -451,7 +448,6 @@
   btnNext.addEventListener("click", () => caricaTraccia(tracciaAttuale + 1, true));
   audio.addEventListener("ended", () => caricaTraccia(tracciaAttuale + 1, true));
 
-  /* [NUOVO] Sincronizzazione interfaccia con lo stato dell'audio */
   audio.addEventListener("play", () => {
     btnPlay.textContent = "❚❚";
     trackStatus.textContent = "Playing: 128 K bits/second";
@@ -469,7 +465,6 @@
     }
   });
 
-  /* [NUOVO] Seek e Volume */
   seekSlider.addEventListener("input", () => {
     if (audio.duration) {
       audio.currentTime = (seekSlider.value / 100) * audio.duration;
@@ -481,10 +476,8 @@
     audio.volume = volSlider.value;
   });
 
-  /* [NUOVO] Inizializza la prima canzone senza far partire l'audio prima del click */
   caricaTraccia(0, false);
 
-  /* [ORIGINALE / MODIFICATO] Avvia la musica al primo click ovunque (adattato al nuovo <audio>) */
   document.body.addEventListener("click", function avviaMusica() {
     if (audio.paused) {
       audio.play().catch(() => {});
